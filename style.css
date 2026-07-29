@@ -819,6 +819,11 @@ section { padding: 5.5rem 0; position: relative; }
   .contact__grid { grid-template-columns: 1fr; gap: var(--space-md); }
 }
 
+@media (max-width: 880px) {
+  .navbar__list { gap: 1rem; }
+  .navbar__link { font-size: 0.78rem; letter-spacing: 0.1px; }
+}
+
 /* ==========================================================
    RESPONSIVE — MOBILE
 ========================================================== */

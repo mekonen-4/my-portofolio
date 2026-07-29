@@ -253,6 +253,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  /* ==========================================================
+     7b. CERTIFICATE MODAL (reuses portfolio modal)
+  ========================================================== */
+  const blogGrid = document.querySelector('[data-testid="blog-grid"]');
+
+  blogGrid.addEventListener('click', (event) => {
+    const link = event.target.closest('.blog-card__link');
+    if (!link) return;
+    event.preventDefault();
+
+    const card = link.closest('.blog-card');
+    if (!card) return;
+
+    const img = card.querySelector('img');
+    const title = card.querySelector('h3');
+    const meta = card.querySelector('.blog-card__meta');
+
+    openPortfolioModal({
+      image: img ? img.src : '',
+      title: title ? title.textContent : '',
+      description: meta ? meta.textContent : '',
+      link: link.href,
+    });
+  });
+
   const filterButtons = document.querySelectorAll('.filter-btn');
 
   filterButtons.forEach(btn => {
