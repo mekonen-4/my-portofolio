@@ -1,4 +1,31 @@
 (() => {
+  const pageLoader = document.createElement('div');
+  pageLoader.className = 'page-loader';
+  pageLoader.setAttribute('role', 'status');
+  pageLoader.setAttribute('aria-live', 'polite');
+  pageLoader.setAttribute('aria-label', 'Loading portfolio');
+  pageLoader.innerHTML = '<div class="page-loader__card"><span class="page-loader__spinner" aria-hidden="true"></span><span class="page-loader__brand">MEKONEN</span><span class="page-loader__message">Loading portfolio</span><span class="page-loader__track" aria-hidden="true"><span></span></span></div>';
+  document.body.append(pageLoader);
+
+  const showPageLoader = () => {
+    pageLoader.classList.remove('is-dismissing');
+    pageLoader.setAttribute('aria-hidden', 'false');
+  };
+  const hidePageLoader = () => {
+    pageLoader.classList.add('is-dismissing');
+    pageLoader.setAttribute('aria-hidden', 'true');
+  };
+  window.addEventListener('load', () => window.setTimeout(hidePageLoader, 220), { once: true });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) hidePageLoader();
+  });
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
+    const destination = new URL(link.href, window.location.href);
+    if (destination.origin === window.location.origin && destination.pathname !== window.location.pathname) showPageLoader();
+  });
+
   const year = String(new Date().getFullYear());
   document.querySelectorAll('[data-current-year]').forEach((element) => { element.textContent = year; });
 
@@ -190,7 +217,20 @@
     const body = `From: ${name} (${email})\n\n${message}`;
     const mailto = `mailto:mekonengebreslassie88@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     const status = document.querySelector('#contactStatus');
+    const submitButton = contactForm.querySelector('[type="submit"]');
     if (status) status.textContent = 'Opening your email application. Review the message there and send it when ready.';
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.classList.add('is-loading');
+      submitButton.setAttribute('aria-busy', 'true');
+      submitButton.textContent = 'Opening email…';
+      window.setTimeout(() => {
+        submitButton.disabled = false;
+        submitButton.classList.remove('is-loading');
+        submitButton.removeAttribute('aria-busy');
+        submitButton.textContent = 'Prepare Email';
+      }, 1800);
+    }
     window.location.href = mailto;
   });
 })();
