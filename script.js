@@ -1,5 +1,55 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+  const STORAGE_KEYS = {
+    profile: 'portfolio-admin-profile',
+    portfolio: 'portfolio-admin-portfolio',
+  };
+
+  const API_URL = 'http://localhost:3000/api/data';
+
+  function getStoredProfile() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEYS.profile) || 'null');
+      return data || window.profileData;
+    } catch {
+      return window.profileData;
+    }
+  }
+
+  function getStoredPortfolio() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEYS.portfolio) || 'null');
+      return data || window.portfolioData;
+    } catch {
+      return window.portfolioData;
+    }
+  }
+
+  function cacheToLocalStorage(data) {
+    if (data.profile) {
+      localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(data.profile));
+    }
+    if (Array.isArray(data.portfolio)) {
+      localStorage.setItem(STORAGE_KEYS.portfolio, JSON.stringify(data.portfolio));
+    }
+  }
+
+  async function refreshPortfolioData() {
+    try {
+      const response = await fetch(API_URL);
+      if (!response.ok) throw new Error('Request failed');
+      const data = await response.json();
+      window.profileData = data.profile;
+      window.portfolioData = Array.isArray(data.portfolio) ? data.portfolio : [];
+      cacheToLocalStorage(data);
+    } catch {
+      window.profileData = getStoredProfile();
+      window.portfolioData = getStoredPortfolio();
+    }
+    renderProfile(window.profileData);
+    renderPortfolio(window.portfolioData);
+  }
+
   /* ==========================================================
      1. STICKY NAVBAR ON SCROLL
   ========================================================== */
@@ -157,7 +207,9 @@ document.addEventListener('DOMContentLoaded', () => {
     skillFills.forEach(fill => skillObserver.observe(fill));
   }
 
-  renderProfile(window.profileData);
+  refreshPortfolioData();
+
+  window.addEventListener('storage', refreshPortfolioData);
 
   /* ==========================================================
      7. PORTFOLIO — DATA, RENDER, FILTER & PREVIEW
@@ -188,8 +240,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderPortfolio(items) {
-    portfolioGrid.innerHTML = items.map((item) => `
-      <figure class="portfolio-item" data-category="${item.category}" data-title="${item.title}" data-description="${item.description}" data-image="${item.image}" data-link="${item.link}">
+    portfolioGrid.innerHTML = items.map((item, i) => `
+      <figure class="portfolio-item" style="animation-delay:${i * 60}ms" data-category="${item.category}" data-title="${item.title}" data-description="${item.description}" data-image="${item.image}" data-link="${item.link}">
         <img src="${item.image}" alt="${item.title}">
         <figcaption class="portfolio-item__overlay">
           <h3 class="portfolio-item__title">${item.title}</h3>
@@ -367,8 +419,10 @@ document.addEventListener('DOMContentLoaded', () => {
   statNumbers.forEach(num => statsObserver.observe(num));
 
   /* ==========================================================
-     10. CONTACT FORM (front-end only, no backend)
+      10. CONTACT FORM (EmailJS)
   ========================================================== */
+  emailjs.init('YOUR_PUBLIC_KEY');
+
   const contactForm = document.getElementById('contactForm');
   const contactSuccess = document.getElementById('contactSuccess');
 
@@ -378,14 +432,111 @@ document.addEventListener('DOMContentLoaded', () => {
       contactForm.reportValidity();
       return;
     }
-    contactSuccess.hidden = false;
-    contactForm.reset();
-    setTimeout(() => { contactSuccess.hidden = true; }, 4000);
+
+    const btn = contactForm.querySelector('button[type="submit"]');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', contactForm)
+      .then(() => {
+        contactSuccess.textContent = 'Thanks! Your message has been sent.';
+        contactSuccess.hidden = false;
+        contactForm.reset();
+      })
+      .catch(() => {
+        contactSuccess.textContent = 'Something went wrong. Please try again.';
+        contactSuccess.hidden = false;
+      })
+      .finally(() => {
+        btn.textContent = 'Submit';
+        btn.disabled = false;
+        setTimeout(() => { contactSuccess.hidden = true; }, 4000);
+      });
   });
 
   /* ==========================================================
      11. FOOTER YEAR
   ========================================================== */
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ==========================================================
+     12. INTERACTIVE UI — PROGRESS BAR, REVEAL, TILT, RIPPLE, PARALLAX
+  ========================================================== */
+  const scrollProgress = document.getElementById('scrollProgress');
+  const updateScrollProgress = () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    scrollProgress.style.width = (total > 0 ? (window.scrollY / total) * 100 : 0) + '%';
+  };
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  const revealTargets = document.querySelectorAll(
+    '.section-title, .service-card, .stat, .blog-card, .contact-card, .about__image, .about__content'
+  );
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealTargets.forEach(el => {
+    el.setAttribute('data-reveal', '');
+    const siblings = [...el.parentElement.children].filter(s => s.hasAttribute('data-reveal'));
+    el.style.setProperty('--reveal-delay', `${((siblings.indexOf(el) % 3) * 0.1).toFixed(2)}s`);
+    revealObserver.observe(el);
+  });
+
+  portfolioGrid.addEventListener('mousemove', (e) => {
+    const card = e.target.closest('.portfolio-item');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(700px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg)`;
+  });
+  portfolioGrid.addEventListener('mouseleave', () => {
+    portfolioGrid.querySelectorAll('.portfolio-item').forEach(card => {
+      card.style.transform = '';
+    });
+  });
+
+  document.querySelectorAll('.service-card, .blog-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+      ripple.style.background = btn.classList.contains('btn--primary')
+        ? 'rgba(255, 255, 255, 0.35)'
+        : 'rgba(0, 0, 0, 0.1)';
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 650);
+    });
+  });
+
+  const heroSection = document.getElementById('home');
+  const heroImage = document.querySelector('.hero__image');
+  heroSection.addEventListener('mousemove', (e) => {
+    const x = e.clientX / window.innerWidth - 0.5;
+    const y = e.clientY / window.innerHeight - 0.5;
+    heroImage.style.transform = `scale(1.08) translate(${(x * -20).toFixed(1)}px, ${(y * -14).toFixed(1)}px)`;
+  });
+  heroSection.addEventListener('mouseleave', () => {
+    heroImage.style.transform = '';
+  });
 
 });

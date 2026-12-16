@@ -11,6 +11,8 @@
 </head>
 <body>
 
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
 <!-- ============ NAVBAR ============ -->
 <header class="navbar" id="navbar" data-testid="navbar">
   <div class="container navbar__inner">
@@ -105,7 +107,7 @@
       </div> -->
 
       <div class="about__buttons">
-        <a href="#" class="btn btn--primary" data-testid="btn-download-cv">Download C.V</a>
+        <a href="cv.docx" class="btn btn--primary" data-testid="btn-download-cv" download>Download C.V</a>
         <a href="#contact" class="btn btn--outline" data-testid="btn-contact-me">Contact Me</a>
       </div>
     </div>
@@ -418,6 +420,7 @@
 <button class="back-to-top" id="backToTop" aria-label="Back to top" data-testid="back-to-top">&uarr;</button>
 
 <script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

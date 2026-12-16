@@ -1,0 +1,59 @@
+{
+  "profile": {
+    "name": "Mekonen",
+    "role": "UI / UX Designer & Web Developer",
+    "bio": "I am <strong>MEKONEN</strong>. I am a Software Engineering student at Mekelle University and a Full-Stack Developer certified by Evangadi Tech. My unique background as a Graphic Designer allows me to bridge the gap between complex backend logic and high-end visual aesthetics.",
+    "image": "assets/profile-pic.jpeg",
+    "skills": [
+      {
+        "label": "Web Design",
+        "percent": 95
+      },
+      {
+        "label": "Branding",
+        "percent": 80
+      },
+      {
+        "label": "Development",
+        "percent": 90
+      }
+    ]
+  },
+  "portfolio": [
+    {
+      "title": "E-Commerce Platform",
+      "category": "full-stack",
+      "image": "https://picsum.photos/seed/work1/600/500",
+      "link": "https://example.com/ecommerce",
+      "description": "A polished storefront experience with a responsive checkout flow and secure admin dashboard."
+    },
+    {
+      "title": "Weather Dashboard",
+      "category": "full-stack",
+      "image": "https://picsum.photos/seed/work2/600/500",
+      "link": "https://example.com/weather",
+      "description": "A real-time weather app with rich charts, location-based insights, and a clean dashboard layout."
+    },
+    {
+      "title": "Task Manager App",
+      "category": "full-stack",
+      "image": "https://picsum.photos/seed/work7/600/500",
+      "link": "https://example.com/tasks",
+      "description": "A collaborative planning app designed to keep projects, deadlines, and team members organized."
+    },
+    {
+      "title": "API Test Project",
+      "category": "static",
+      "image": "https://example.com/test.jpg",
+      "link": "https://example.com",
+      "description": "Verified save from local server"
+    },
+    {
+      "title": "dd",
+      "category": "graphic",
+      "image": "dd",
+      "link": "dd",
+      "description": "dd"
+    }
+  ]
+}

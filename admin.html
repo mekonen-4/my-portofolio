@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Admin</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --primary: #111827;
+      --border: #dbe2ea;
+      --danger: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .container {
+      width: min(1080px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,.06);
+      margin-bottom: 1.5rem;
+    }
+    h1, h2 { margin: 0 0 1rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: .35rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: .8rem .9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .actions,
+    .project-actions {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: .8rem 1rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e5e7eb; color: #111827; }
+    .btn-danger { background: #fee4e2; color: var(--danger); }
+    .project-list {
+      display: grid;
+      gap: .8rem;
+    }
+    .project-item {
+      display: grid;
+      grid-template-columns: 1.4fr .8fr .8fr 1fr;
+      gap: .75rem;
+      align-items: center;
+      padding: .9rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fafafa;
+    }
+    .project-item small {
+      color: var(--muted);
+      display: block;
+    }
+    @media (max-width: 800px) {
+      .grid,
+      .project-item { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <h1>Projects Admin</h1>
+      <p>Use this page to add, update, or delete portfolio projects. Changes are stored in the local JSON file through the Express API.</p>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <h2 id="formTitle">Add Project</h2>
+        <form id="projectForm">
+          <input type="hidden" id="projectIndex" />
+          <label for="title">Title</label>
+          <input id="title" name="title" placeholder="Project title" required />
+
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="full-stack">Full-Stack</option>
+            <option value="static">Static</option>
+            <option value="graphic">Graphic</option>
+          </select>
+
+          <label for="image">Image URL</label>
+          <input id="image" name="image" placeholder="Image URL" required />
+
+          <label for="link">Project Link</label>
+          <input id="link" name="link" placeholder="Project URL" required />
+
+          <label for="description">Description</label>
+          <textarea id="description" name="description" placeholder="Project description" required></textarea>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary">Save Project</button>
+            <button type="button" id="resetForm" class="btn-secondary">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Saved Projects</h2>
+        <div id="projectList" class="project-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const apiUrl = 'http://localhost:3000/api';
+    const STORAGE_KEYS = {
+      profile: 'portfolio-admin-profile',
+      portfolio: 'portfolio-admin-portfolio'
+    };
+    const form = document.getElementById('projectForm');
+    const projectList = document.getElementById('projectList');
+    const formTitle = document.getElementById('formTitle');
+    const resetButton = document.getElementById('resetForm');
+    const projectIndexInput = document.getElementById('projectIndex');
+
+    function setStatus(message) {
+      window.alert(message);
+    }
+
+    function syncLocalStorage(data) {
+      if (data.profile) {
+        localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(data.profile));
+      }
+      if (Array.isArray(data.portfolio)) {
+        localStorage.setItem(STORAGE_KEYS.portfolio, JSON.stringify(data.portfolio));
+        window.dispatchEvent(new Event('storage'));
+      }
+    }
+
+    async function loadProjects() {
+      try {
+        const response = await fetch(`${apiUrl}/data`);
+        const data = await response.json();
+        syncLocalStorage(data);
+
+        const projects = Array.isArray(data.portfolio) ? data.portfolio : [];
+        projectList.innerHTML = '';
+
+        if (!Array.isArray(projects) || projects.length === 0) {
+          projectList.innerHTML = '<p>No projects available yet.</p>';
+          return;
+        }
+
+        projects.forEach((project, index) => {
+          const item = document.createElement('article');
+          item.className = 'project-item';
+          item.innerHTML = `
+            <div>
+              <strong>${project.title}</strong>
+              <small>${project.category}</small>
+            </div>
+            <div>
+              <strong>Link</strong>
+              <small>${project.link || '#'}</small>
+            </div>
+            <div>
+              <strong>Image</strong>
+              <small>${project.image || '-'}</small>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn-secondary edit-btn">Edit</button>
+              <button type="button" class="btn-danger delete-btn">Delete</button>
+            </div>
+          `;
+
+          item.querySelector('.edit-btn').addEventListener('click', () => fillForm(index, project));
+          item.querySelector('.delete-btn').addEventListener('click', () => deleteProject(index));
+          projectList.appendChild(item);
+        });
+      } catch (error) {
+        projectList.innerHTML = '<p>Unable to connect to the Express server.</p>';
+      }
+    }
+
+    function fillForm(index, project) {
+      projectIndexInput.value = index;
+      document.getElementById('title').value = project.title;
+      document.getElementById('category').value = project.category;
+      document.getElementById('image').value = project.image;
+      document.getElementById('link').value = project.link;
+      document.getElementById('description').value = project.description;
+      formTitle.textContent = 'Update Project';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteProject(index) {
+      try {
+        const response = await fetch(`${apiUrl}/projects/${index}`, { method: 'DELETE' });
+        const result = await response.json();
+        setStatus(result.message || 'Project removed.');
+        resetForm();
+        await loadProjects();
+      } catch (error) {
+        setStatus('Unable to delete project.');
+      }
+    }
+
+    function resetForm() {
+      form.reset();
+      projectIndexInput.value = '';
+      formTitle.textContent = 'Add Project';
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const formData = Object.fromEntries(new FormData(form).entries());
+      const index = projectIndexInput.value;
+
+      const requestOptions = {
+        method: index !== '' ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      };
+
+      const endpoint = index !== ''
+        ? `${apiUrl}/projects/${index}`
+        : `${apiUrl}/projects`;
+
+      try {
+        const response = await fetch(endpoint, requestOptions);
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.message || 'Invalid request.');
+        }
+        setStatus(result.message || 'Saved.');
+        resetForm();
+        await loadProjects();
+      } catch (error) {
+        setStatus(error.message || 'Unable to save project.');
+      }
+    });
+
+    resetButton.addEventListener('click', resetForm);
+    loadProjects();
+  </script>
+</body>
+</html>
