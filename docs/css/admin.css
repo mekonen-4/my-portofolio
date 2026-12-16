@@ -1,0 +1,23 @@
+.admin-shell { width: min(100%, 1120px); margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+.admin-shell .auth-panel { max-width: 480px; margin: 5rem auto; }
+.admin-shell .panel { margin-bottom: 1.25rem; padding: 1.5rem; border: 1px solid rgba(0,255,255,.2); border-radius: 12px; background: rgba(255,255,255,.055); box-shadow: 0 0 25px rgba(0,255,255,.06); backdrop-filter: blur(12px); }
+.admin-shell .grid { display: grid; grid-template-columns: minmax(280px,.9fr) minmax(0,1.1fr); gap: 1.25rem; }
+.admin-shell h1, .admin-shell h2 { margin: 0 0 1rem; color: #f7fbff; font-family: 'Audiowide','Exo 2',sans-serif; font-weight: 400; }
+.admin-shell label { display: block; margin: 0 0 .35rem; color: #00ffff; font-size: .85rem; }
+.admin-shell input, .admin-shell textarea, .admin-shell select { width: 100%; margin: 0 0 1rem; padding: .75rem .85rem; border: 1px solid rgba(255,255,255,.14); border-radius: 5px; background: rgba(0,0,0,.3); color: #f7fbff; font: inherit; }
+.admin-shell select option { color: #111; }
+.admin-shell textarea { min-height: 110px; resize: vertical; }
+.admin-shell button { padding: .75rem 1rem; border: 1px solid transparent; border-radius: 5px; font: 400 .7rem 'Audiowide','Exo 2',sans-serif; cursor: pointer; transition: all .3s ease; }
+.admin-shell button:focus-visible, .admin-shell input:focus-visible, .admin-shell textarea:focus-visible, .admin-shell select:focus-visible { outline: 2px solid #00ffff; outline-offset: 2px; }
+.admin-shell .btn-primary { border-color: #00ffff; background: #00ffff; color: #0a0a0f; }
+.admin-shell .btn-primary:hover { background: transparent; color: #00ffff; }
+.admin-shell .btn-secondary { border-color: rgba(0,255,255,.3); background: transparent; color: #00ffff; }
+.admin-shell .btn-danger { border-color: rgba(255,0,255,.4); background: rgba(255,0,255,.08); color: #ff72e5; }
+.admin-shell .actions, .admin-shell .project-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.admin-shell .project-list { display: grid; gap: .75rem; }
+.admin-shell .project-item { display: grid; grid-template-columns: 1.2fr .8fr 1fr auto; align-items: center; gap: .75rem; padding: 1rem; overflow-wrap: anywhere; border: 1px solid rgba(255,255,255,.1); border-radius: 7px; background: rgba(255,255,255,.035); }
+.admin-shell .project-item small, .admin-shell .notice { display: block; color: #aab6c4; }
+.admin-shell .notice { min-height: 1.5rem; }
+.admin-shell [hidden] { display: none !important; }
+.admin-shell a { color: #00ffff; }
+@media (max-width: 800px) { .admin-shell .grid, .admin-shell .project-item { grid-template-columns: 1fr; } .admin-shell { padding: 1.5rem 1rem 3rem; } }

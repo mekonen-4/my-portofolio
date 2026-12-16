@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Mekonen Gebreslassie.">
+  <title>Contact | Mekonen Gebreslassie School Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/images/favicon.ico">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <canvas id="neural-bg" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="20" r="8"/><circle cx="25" cy="50" r="8"/><circle cx="75" cy="50" r="8"/><circle cx="50" cy="80" r="8"/><path d="M46 27 30 44M54 27l16 17M30 56l16 18m24-18L54 74M50 28v17M50 55v17M34 50h11m10 0h11"/><circle class="brand-mark__core" cx="50" cy="50" r="5"/></svg><span class="brand-name">Mekonen</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+    <nav id="main-navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Skills</a><a href="projects.html">Works</a><a aria-current="page" href="contact.html">Contact</a></nav>
+  </header>
+  <main>
+    <section class="page-hero"><div class="page-hero__image"></div><div class="page-hero__overlay"></div><div class="page-hero__content"><p class="eyebrow">LET’S CONNECT</p><h1>Contact.</h1><p>I’d be glad to hear from you.</p></div></section>
+    <section class="section-wrap section-wrap--soft">
+      <p class="eyebrow center">GET IN TOUCH</p><h2 class="section-title center">Have a question or an idea?</h2>
+      <div class="contact-grid">
+        <article class="contact-card reveal"><div class="contact-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg></div><h3>Email</h3><p><a href="mailto:mekonengebreslassie88@gmail.com">mekonengebreslassie88@gmail.com</a></p></article>
+        <article class="contact-card reveal"><div class="contact-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Location</h3><p>Mekelle University<br>Ethiopia</p></article>
+        <article class="contact-card reveal"><div class="contact-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 7 10-4 10 4-10 4-10-4z"/><path d="M6 9v5c3 3 9 3 12 0V9m4-2v7"/></svg></div><h3>Student</h3><p>Software Engineering<br>Section 2</p></article>
+      </div>
+      <form id="contactForm" class="contact-form">
+        <div class="contact-form__row"><div><label for="contactName">Name</label><input id="contactName" name="name" autocomplete="name" required></div><div><label for="contactEmail">Email</label><input id="contactEmail" name="email" type="email" autocomplete="email" required></div></div>
+        <label for="contactSubject">Subject</label><input id="contactSubject" name="subject" required>
+        <label for="contactMessage">Message</label><textarea id="contactMessage" name="message" rows="5" required></textarea>
+        <button class="button button--dark" type="submit">Prepare Email</button>
+        <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="contact-socials"><p class="eyebrow">CONNECT WITH ME</p><div class="social-icons">
+        <a href="https://github.com/mekonen-4" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.42 3.34 1.82.1-.72.39-1.2.7-1.48-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.44 3.08-1.14 3.08-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.28-2.6 5.22-5.08 5.5.4.34.75 1 .75 2.03v3.01c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8z"/></svg></a>
+        <a href="https://www.linkedin.com/in/mekonen-gebreslassie-5385a73b5" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm6 0h3.8v1.6h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+        <a href="https://www.facebook.com/moke.em.pire.2025" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 22v-9h3l1-4h-4V7c0-1 .3-2 2-2h2V1.1C16.7 1 15.6 1 14.3 1 11 1 9 3 9 6.6V9H6v4h3v9h4z"/></svg></a>
+        <a href="https://www.instagram.com/mekonen3129" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
+      </div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><p>© <span data-current-year>2026</span> Mekonen Gebreslassie. All rights reserved.</p><p><strong>Full name:</strong> Mekonen Gebreslassie <span class="footer-separator">·</span> <strong>Student ID:</strong> UGR/195479/17 <span class="footer-separator">·</span> <strong>Section:</strong> 2</p></footer>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="js/site.js" defer></script>
+</body>
+</html>
+

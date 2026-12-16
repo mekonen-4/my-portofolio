@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projects by Mekonen Gebreslassie.">
+  <title>Works | Mekonen Gebreslassie School Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/images/favicon.ico">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <canvas id="neural-bg" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="20" r="8"/><circle cx="25" cy="50" r="8"/><circle cx="75" cy="50" r="8"/><circle cx="50" cy="80" r="8"/><path d="M46 27 30 44M54 27l16 17M30 56l16 18m24-18L54 74M50 28v17M50 55v17M34 50h11m10 0h11"/><circle class="brand-mark__core" cx="50" cy="50" r="5"/></svg><span class="brand-name">Mekonen</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+    <nav id="main-navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Skills</a><a aria-current="page" href="projects.html">Works</a><a href="contact.html">Contact</a></nav>
+  </header>
+  <main>
+    <section class="page-hero"><div class="page-hero__image"></div><div class="page-hero__overlay"></div><div class="page-hero__content"><p class="eyebrow">SELECTED WORK</p><h1>Portfolio.</h1><p>Projects and practice work from my learning journey.</p></div></section>
+    <section class="section-wrap">
+      <p class="section-copy">Each project is an opportunity to practice and improve. Here is the website I created to introduce myself and share my work.</p>
+      <div class="portfolio__filters" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="full-stack" aria-pressed="false">Full-Stack</button>
+        <button class="filter-btn" type="button" data-filter="static" aria-pressed="false">Static</button>
+      </div>
+      <p id="projectStatus" class="visually-hidden" aria-live="polite"></p>
+      <div id="projectGrid" class="project-grid">
+        <article class="project-card reveal" data-category="full-stack" data-tech="React, Node.js, Express, MySQL" data-link="https://evangadi-forum-mk.netlify.app"><div class="project-card__visual" aria-hidden="true"><span>Q&amp;A</span></div><div class="project-card__body"><p class="project-card__meta">FULL-STACK · STUDENT COMMUNITY</p><h2>Evangadi Forum Q&amp;A</h2><p>A discussion platform for students to post questions and share answers, with user authentication and a responsive interface.</p><p class="project-card__tech">React · Node.js · Express · MySQL</p><a class="project-external-link" href="https://evangadi-forum-mk.netlify.app" target="_blank" rel="noopener noreferrer">View live project</a><button class="project-preview" type="button" data-preview>Preview details</button></div></article>
+        <article class="project-card reveal" data-category="full-stack" data-tech="C++, File Handling, CLI Architecture" data-link="https://mu-lounge.netlify.app/"><div class="project-card__visual" aria-hidden="true"><span>MU</span></div><div class="project-card__body"><p class="project-card__meta">FULL-STACK · UNIVERSITY</p><h2>Mekelle University Cafe Management</h2><p>A management system designed to streamline cafeteria operations with automated billing, inventory tracking, and transaction logging.</p><p class="project-card__tech">C++ · File Handling · CLI Architecture</p><a class="project-external-link" href="https://mu-lounge.netlify.app/" target="_blank" rel="noopener noreferrer">View live project</a><button class="project-preview" type="button" data-preview>Preview details</button></div></article>
+        <article class="project-card reveal" data-category="full-stack" data-tech="React, Firebase, Stripe API" data-link="https://amazon-clone-moke.netlify.app/"><div class="project-card__visual" aria-hidden="true"><span>SHOP</span></div><div class="project-card__body"><p class="project-card__meta">FULL-STACK · E-COMMERCE</p><h2>E-Commerce Digital Storefront</h2><p>A shopping experience featuring product filtering, persistent cart functionality, and integrated payment processing.</p><p class="project-card__tech">React · Firebase · Stripe API</p><a class="project-external-link" href="https://amazon-clone-moke.netlify.app/" target="_blank" rel="noopener noreferrer">View live project</a><button class="project-preview" type="button" data-preview>Preview details</button></div></article>
+        <article class="project-card reveal" data-category="full-stack" data-tech="React, TMDB API, CSS Modules" data-link="https://mekonen-4.github.io/Netflix-Clone/"><div class="project-card__visual" aria-hidden="true"><span>PLAY</span></div><div class="project-card__body"><p class="project-card__meta">FULL-STACK · MEDIA</p><h2>MovieBox Streaming Interface</h2><p>A media discovery platform that integrates external movie data to show films and trailers.</p><p class="project-card__tech">React · TMDB API · CSS Modules</p><a class="project-external-link" href="https://mekonen-4.github.io/Netflix-Clone/" target="_blank" rel="noopener noreferrer">View live project</a><button class="project-preview" type="button" data-preview>Preview details</button></div></article>
+        <article class="project-card reveal" data-category="static" data-tech="HTML5, CSS3, Bootstrap 5" data-link="https://thunderous-blini-aece51.netlify.app/"><div class="project-card__visual" aria-hidden="true"><span>APPLE</span></div><div class="project-card__body"><p class="project-card__meta">STATIC · SCHOOL PROJECT</p><h2>Apple Website Clone</h2><p>A school web project recreating a clean, product-focused website layout.</p><p class="project-card__tech">HTML5 · CSS3 · Bootstrap 5</p><a class="project-external-link" href="https://thunderous-blini-aece51.netlify.app/" target="_blank" rel="noopener noreferrer">View live project</a><button class="project-preview" type="button" data-preview>Preview details</button></div></article>
+        <article class="project-card reveal" data-category="static" data-tech="HTML5, CSS3, Bootstrap" data-link="https://puppy-lovers-project.netlify.app/"><div class="project-card__visual" aria-hidden="true"><span>PUPPY</span></div><div class="project-card__body"><p class="project-card__meta">STATIC · SCHOOL PROJECT</p><h2>Puppy Page</h2><p>A school website project built around a responsive page and clear visual hierarchy.</p><p class="project-card__tech">HTML5 · CSS3 · Bootstrap</p><a class="project-external-link" href="https://puppy-lovers-project.netlify.app/" target="_blank" rel="noopener noreferrer">View live project</a><button class="project-preview" type="button" data-preview>Preview details</button></div></article>
+        <article class="project-card reveal" data-category="static" data-tech="HTML5, CSS3, JavaScript" data-link="#"><div class="project-card__visual" aria-hidden="true"><span>YT</span></div><div class="project-card__body"><p class="project-card__meta">STATIC · PRACTICE</p><h2>YouTube Clone</h2><p>A practice project recreating a video browsing interface.</p><p class="project-card__tech">HTML5 · CSS3 · JavaScript</p><button class="project-preview" type="button" data-preview>Preview details</button></div></article>
+      </div>
+      <p class="small-note">I’ll add more projects as I complete work that I can share.</p>
+    </section>
+  </main>
+  <div class="portfolio-modal" id="projectModal" aria-hidden="true" hidden>
+    <button class="portfolio-modal__backdrop" type="button" tabindex="-1" data-close-modal aria-label="Close project preview"></button>
+    <section class="portfolio-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription" tabindex="-1">
+      <button class="portfolio-modal__close" type="button" data-close-modal aria-label="Close preview">×</button>
+      <div id="modalVisual" class="portfolio-modal__visual" aria-hidden="true"></div>
+      <div class="portfolio-modal__content"><p id="modalCategory" class="project-card__meta"></p><h2 id="modalTitle"></h2><p id="modalDescription"></p><p id="modalTech" class="project-card__tech"></p><a id="modalLink" class="button" href="#" target="_blank" rel="noopener noreferrer" hidden>View Project</a></div>
+    </section>
+  </div>
+  <footer class="site-footer"><p>© <span data-current-year>2026</span> Mekonen Gebreslassie. All rights reserved.</p><p><strong>Full name:</strong> Mekonen Gebreslassie <span class="footer-separator">·</span> <strong>Student ID:</strong> UGR/195479/17 <span class="footer-separator">·</span> <strong>Section:</strong> 2</p></footer>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="js/projects.js" defer></script><script src="js/site.js" defer></script>
+</body>
+</html>
+
